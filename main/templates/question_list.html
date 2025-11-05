@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Main index file</title>
+</head>
+<body>
+<h2>All Questions</h2>
+<a href="{% url 'question_add' %}">Add New Question</a>
+<ul>
+  {% for q in questions %}
+    <li>
+      
+        <a href="{% url 'question_detail' q.pk %}">{{ q.question_text }}</a>
+    </li>
+  {% endfor %}
+</ul>
+
+</body>
+</html>
